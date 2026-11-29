@@ -1,0 +1,21 @@
+name = "qr-menu-system"
+main = "api/src/index.ts"
+compatibility_date = "2024-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve React build as static assets alongside the Worker
+[assets]
+directory = "./web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Cloudflare D1 (SQLite) database binding
+[[d1_databases]]
+binding = "DB"
+database_name = "qrmenu-db"
+database_id = "206e88fd-efab-422d-95d4-bdbb5572386f"
+
+# Runtime vars (JWT_SECRET is stored via `npx wrangler secret put JWT_SECRET`,
+# and in `.dev.vars` locally so `npx wrangler dev --local` stays isolated)
+[vars]
+APP_ENV = "production"

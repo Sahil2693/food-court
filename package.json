@@ -1,0 +1,15 @@
+{
+  "name": "qr-menu-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "api",
+    "web"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=api",
+    "dev:web": "npm run dev --workspace=web",
+    "build:web": "npm run build --workspace=web",
+    "deploy": "npm run build --workspace=web && npx wrangler deploy"
+  }
+}
